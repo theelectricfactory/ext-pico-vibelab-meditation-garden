@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:name=".platform.SpatialApplication"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_spatial_launcher"
+        android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
+        android:roundIcon="@mipmap/ic_spatial_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SpatialApp"
+        tools:targetApi="31">
+
+        <activity
+            android:name=".platform.LaunchActivity"
+            android:exported="true"
+            android:theme="@style/Theme.SpatialApp">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- Default Stage configuration. The app opens straight into this full-space Stage. The intro
+                 shows the title over a generated gradient (SkyBackdrop), then the first sky (an opaque, unlit
+                 sphere) fades in over it. -->
+
+            <!-- The unique name/id of the Stage -->
+            <meta-data
+                android:name="pico.spatial.stage.id"
+                android:value="MeditationGardenStage" />
+
+            <!-- Style of the Stage
+                "0": StageStyle.Automatic, determined by the system
+                "1": StageStyle.Mixed, video see-through lighting and background
+                "2": StageStyle.Progressive, adjustable blend of see-through and virtual
+                "3": StageStyle.Full, the app owns the whole display; it needs a skybox and
+                     image-based lighting in the scene or everything renders black
+             -->
+            <meta-data
+                android:name="pico.spatial.stage.style"
+                android:value="3" />
+
+        </activity>
+    </application>
+
+</manifest>

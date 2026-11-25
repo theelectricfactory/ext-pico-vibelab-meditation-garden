@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lotus on the start card (96 × 60). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="60dp" android:viewportWidth="96" android:viewportHeight="60">
+    <path android:pathData="M48,6C57,16.5 60,28.5 48,51C36,28.5 39,16.5 48,6Z" android:fillColor="#FFCF8A" />
+    <path android:pathData="M48,51C39,33 27,24 9,22.5C12,40.5 27,51 48,51Z" android:fillColor="#F4B6CF" android:fillAlpha="0.9" />
+    <path android:pathData="M48,51C57,33 69,24 87,22.5C84,40.5 69,51 48,51Z" android:fillColor="#F4B6CF" android:fillAlpha="0.9" />
+    <path android:pathData="M15,55.5H81" android:strokeColor="#FFF4E2" android:strokeAlpha="0.35" android:strokeWidth="2"
+        android:strokeLineCap="round" android:fillColor="#00000000" />
+</vector>

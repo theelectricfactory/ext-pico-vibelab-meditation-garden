@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icon of the secondary button (30 × 30). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="30dp" android:height="30dp" android:viewportWidth="30" android:viewportHeight="30">
+    <path android:pathData="M5.625,15C5.62309,17.1691 6.37337,19.2717 7.74798,20.9495C9.1226,22.6274 11.0365,23.7767 13.1635,24.2016C15.2906,24.6265 17.4991,24.3007 19.4129,23.2797C21.3266,22.2587 22.8271,20.6057 23.6587,18.6024C24.4902,16.5991 24.6014,14.3694 23.9733,12.2933C23.3451,10.2172 22.0165,8.42311 20.2138,7.21681C18.4111,6.0105 16.2459,5.46661 14.0872,5.6778C11.9284,5.88899 9.90971,6.8422 8.375,8.375M5.625,5.625V10.375H10.375"
+        android:strokeColor="#FFF4E2" android:strokeWidth="2.2" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:fillColor="#00000000" />
+</vector>
