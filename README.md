@@ -6,12 +6,31 @@ Meditation Garden is a guided meditation for PICO headsets. The user sits in a 3
 picks a 3, 5 or 10 minute session, and follows a spoken script with guided breathing through three phases:
 Grounding, Syncing and Awakening. The app is available in English and Simplified Chinese.
 
+Meditation Garden is made to be published on **PICO VibeLab**.
+
+### Features
+
+- **Three session lengths**: 3, 5 or 10 minutes. The longer sessions add lines to the same script.
+- **A spoken script**: every line is read by a recorded voice, in English or Chinese, and shown on a floating card
+  that follows the user's gaze slowly, round and up and down.
+- **Guided breathing**: a 4 / 2 / 6 / 2 second pattern (breathe in, hold, breathe out, rest), with spoken cues, that the balls of
+  light around the user swell and shrink with.
+- **Three skies, one per phase**: each fades into the next, with its own clouds, mountains, moons and twinkling
+  stars in front of it, and the garden's light changes tone with it.
+- **A living garden**: swaying cattails and flowers, flickering candles, petals that rise into the air, butterflies
+  that wake and fly around the user, and little gold lights that rise in the last phase.
+- **Sound**: background music, a gong at the start of each new phase, and soft chimes.
+- **Language picker**: English or 中文, chosen on the start card. The first launch follows the device language,
+  and the choice is remembered.
+- **Exit button** under every screen: it pauses the session and asks before closing the app.
+
 ## Tech Stack
 
 ### Platform
 
 PICO OS 6. A full-space app: one Stage (the default container, `StageStyle.Full`) that opens at launch, with one
-SpatialUI panel (`AttachmentPanel`) for the cards and the script, and the 3D scene around the user.
+SpatialUI panel (`AttachmentPanel`) for the cards and the script, and the 3D scene around the user. The app asks
+for no permissions.
 
 ### Language and SDK
 
@@ -31,7 +50,7 @@ SpatialUI panel (`AttachmentPanel`) for the cards and the script, and the 3D sce
 | | |
 |---|---|
 | Gradle | 8.13 (wrapper included) |
-| Android Gradle Plugin | 8.11.2 |
+| Android Gradle Plugin | 8.13.2 |
 | Java | 11 (source and target) |
 | compileSdk / minSdk / targetSdk | 35 / 35 / 35 |
 | ABI | `arm64-v8a` |
@@ -53,7 +72,7 @@ Claude Opus 5.5 (Anthropic).
 
 - PICO Spatial SDK 6.2. It is downloaded by Gradle from the Volcengine Maven repository declared in
   `settings.gradle.kts`.
-- JDK 17 or newer, needed to run Android Gradle Plugin 8.11. The code itself targets Java 11.
+- JDK 17 or newer, needed to run Android Gradle Plugin 8.13. The code itself targets Java 11.
 - Android SDK with API level 35.
 - A PICO headset running PICO OS 6, or the PICO emulator.
 - Recommended: the PICO CLI (`npm install -g @picoxr/pico-cli`), to run the PICO emulator and install the app on a
@@ -67,13 +86,23 @@ sdk.dir=/path/to/Android/sdk
 
 ## Build
 
+For testing, build the debug APK:
+
 ```bash
 ./gradlew :app:assembleDebug
 ```
 
-The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. No release signing is configured: a release build
-needs its own `signingConfig` and keystore, added to `app/build.gradle.kts`, before running
-`./gradlew :app:assembleRelease`.
+It is written to `app/build/outputs/apk/debug/app-debug.apk`, signed with the local debug key, ready to install on a
+headset or the emulator.
+
+For release, build the release APK:
+
+```bash
+./gradlew assembleRelease
+```
+
+It is written to `app/build/outputs/apk/release/app-release-unsigned.apk`. No release signing is configured: the
+APK is unsigned, and PICO signs it when the app is published.
 
 ## Project Structure
 
@@ -85,6 +114,6 @@ app/src/main/
 │   ├── meditation/    # pure Kotlin: script, timeline, breathing, flow, layouts and timings
 │   ├── content/       # Spatial SDK and Compose: scene, skies, garden, effects, sound, panel UI
 │   └── theme/         # typography and theme
-├── assets/            # 3D models, sky panoramas and layers
+├── assets/            # 3D models, sky panoramas and layers, font licenses
 └── res/               # audio (voice, music, effects), fonts, icons, strings
 ```
